@@ -58,14 +58,14 @@ export function TaskCard({
         e.dataTransfer.setData('text/plain', task.id);
         e.dataTransfer.effectAllowed = 'move';
       }}
-      className={`group rounded-2xl border bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:shadow-md ${
+      className={`group flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:shadow-md ${
         relative.tone === 'overdue'
           ? 'border-red-200/90'
           : 'border-slate-200'
       }`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex items-start gap-2.5 min-w-0">
+      <div>
+        <div className="flex items-start gap-2.5">
           <button
             type="button"
             onClick={() => onToggle(task)}
@@ -84,7 +84,8 @@ export function TaskCard({
           </button>
 
           <h3
-            className={`text-sm font-semibold leading-snug break-words ${
+            title={task.title}
+            className={`min-w-0 flex-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug break-words ${
               task.isCompleted
                 ? 'text-slate-400 line-through'
                 : 'text-slate-900'
@@ -94,64 +95,72 @@ export function TaskCard({
           </h3>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
-          <button
-            type="button"
-            onClick={() => onEdit(task)}
-            aria-label={`Sửa công việc ${task.title}`}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-blue-600"
-          >
-            <PencilSimple size={15} />
-          </button>
-          <button
-            type="button"
-            onClick={() => onDelete(task)}
-            aria-label={`Xóa công việc ${task.title}`}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
-          >
-            <Trash size={15} />
-          </button>
-        </div>
-      </div>
-
-      {task.description && (
-        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">
+        <p
+          title={task.description || undefined}
+          className="mt-2 line-clamp-2 min-h-[2.25rem] text-xs leading-relaxed text-slate-500"
+        >
           {task.description}
         </p>
-      )}
+      </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-        <div className="flex items-center gap-1.5 text-xs text-slate-500">
-          <CalendarBlank size={14} className="shrink-0 text-slate-400" />
-          <span className="font-mono text-[11px]">
-            {formatShortDate(task.deadline)}
-          </span>
+      <div className="mt-3 space-y-2.5 border-t border-slate-100 pt-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-xs text-slate-500 whitespace-nowrap">
+            <CalendarBlank size={14} className="shrink-0 text-slate-400" />
+            <span className="font-mono text-[11px] whitespace-nowrap">
+              {formatShortDate(task.deadline)}
+            </span>
+          </div>
+
           <span
-            className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${deadlineToneClass}`}
+            className={`shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-semibold ${deadlineToneClass}`}
           >
             {relative.label}
           </span>
         </div>
 
-        <span
-          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${priorityStyle.className}`}
-        >
-          {priorityStyle.label}
-        </span>
-      </div>
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${priorityStyle.className}`}
+          >
+            {priorityStyle.label}
+          </span>
+          <span className="whitespace-nowrap font-mono text-[11px] text-slate-400">
+            Tạo: {formatShortDate(task.createdAt)}
+          </span>
+        </div>
 
-      <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-400">
-        <span>Tạo: {formatShortDate(task.createdAt)}</span>
-        <select
-          aria-label={`Chuyển trạng thái của ${task.title}`}
-          value={task.isCompleted ? 'completed' : task.status}
-          onChange={(e) => onStatusChange(task, e.target.value as TaskStatus)}
-          className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-medium text-slate-700 focus:border-blue-500 focus:outline-none"
-        >
-          <option value="todo">Cần làm</option>
-          <option value="in_progress">Đang làm</option>
-          <option value="completed">Hoàn thành</option>
-        </select>
+        <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+          <select
+            aria-label={`Chuyển trạng thái của ${task.title}`}
+            value={task.isCompleted ? 'completed' : task.status}
+            onChange={(e) => onStatusChange(task, e.target.value as TaskStatus)}
+            className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 focus:border-blue-500 focus:outline-none"
+          >
+            <option value="todo">Cần làm</option>
+            <option value="in_progress">Đang làm</option>
+            <option value="completed">Hoàn thành</option>
+          </select>
+
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => onEdit(task)}
+              aria-label={`Sửa công việc ${task.title}`}
+              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600"
+            >
+              <PencilSimple size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={() => onDelete(task)}
+              aria-label={`Xóa công việc ${task.title}`}
+              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
+            >
+              <Trash size={16} />
+            </button>
+          </div>
+        </div>
       </div>
     </article>
   );

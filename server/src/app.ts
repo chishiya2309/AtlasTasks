@@ -17,15 +17,16 @@ export function createApp() {
           callback(null, true);
           return;
         }
+        const normalizedOrigin = origin.replace(/\/+$/, '');
         if (
           env.NODE_ENV !== 'production' ||
           env.allowedOrigins.includes('*') ||
-          env.allowedOrigins.includes(origin)
+          env.allowedOrigins.includes(normalizedOrigin)
         ) {
           callback(null, true);
           return;
         }
-        callback(new Error('Origin không được phép bởi chính sách CORS'));
+        callback(new Error(`Origin không được phép bởi chính sách CORS: ${origin}`));
       },
       credentials: true,
     })
