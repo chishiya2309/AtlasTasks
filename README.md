@@ -84,7 +84,7 @@ git push -u origin main
 1. Tạo **New Web Service** kết nối GitHub repo.
 2. Cấu hình:
    - **Root Directory:** `server`
-   - **Build Command:** `npm install && npm run build`
+   - **Build Command:** `npm install --include=dev && npm run build`
    - **Start Command:** `npm start`
    - **Health Check Path:** `/api/health`
 3. Thêm Environment Variables:
